@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Отчёт — {{ client_name }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 14mm 18mm;
+      @bottom-center {
+        content: "AI Client Report Generator  ·  " counter(page);
+        font-family: "Segoe UI", "Liberation Sans", sans-serif;
+        font-size: 9pt;
+        color: #7d8b9a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #1c2834;
+      font-family: "Segoe UI", "Liberation Sans", sans-serif;
+      font-size: 11.5pt;
+      line-height: 1.45;
+      background: #fff;
+    }
+
+    header {
+      background: #10243d;
+      color: #f7f4ee;
+      padding: 22px 26px 20px;
+      border-radius: 14px;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 8.5pt;
+      color: #d7b56d;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22pt;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .header-meta {
+      margin-top: 14px;
+      font-size: 10pt;
+      color: #d5deea;
+    }
+
+    .header-meta span + span { margin-left: 18px; }
+
+    .grid {
+      width: 100%;
+      margin-top: 16px;
+      border-collapse: separate;
+      border-spacing: 12px 0;
+    }
+
+    .card {
+      background: #f6f8fb;
+      border: 1px solid #e4ebf3;
+      border-radius: 12px;
+      padding: 14px 16px 12px;
+      vertical-align: top;
+    }
+
+    .label {
+      margin: 0 0 4px;
+      font-size: 8.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6d7c8d;
+    }
+
+    .value {
+      margin: 0;
+      font-size: 13pt;
+      font-weight: 650;
+      color: #10243d;
+    }
+
+    .fact {
+      margin: 0;
+      font-size: 12pt;
+      font-weight: 650;
+      color: #10243d;
+    }
+
+    .mood {
+      margin: 0;
+      padding-left: 10px;
+      border-left: 3px solid #8aa0b5;
+      font-size: 11.5pt;
+      font-weight: 650;
+    }
+
+    .mood.positive { border-color: #0f7a45; color: #0f7a45; }
+    .mood.neutral { border-color: #5d7186; color: #243444; }
+    .mood.negative { border-color: #b42318; color: #b42318; }
+
+    section {
+      margin-top: 14px;
+      padding: 16px 18px 14px;
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 11pt;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1a6b73;
+    }
+
+    p { margin: 0; }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li { margin: 0 0 6px; }
+    li:last-child { margin-bottom: 0; }
+
+    footer {
+      margin-top: 18px;
+      font-size: 9pt;
+      color: #7d8b9a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Client conversation report</p>
+    <h1>Отчёт по диалогу с клиентом</h1>
+    <div class="header-meta">
+      <span>{{ generated_at }}</span>
+      <span>{{ report_id }}</span>
+    </div>
+  </header>
+
+  <table class="grid">
+    <tr>
+      <td class="card" style="width: 58%;">
+        <p class="label">Клиент</p>
+        <p class="value">{{ client_name }}</p>
+      </td>
+      <td class="card">
+        <p class="label">Настроение</p>
+        <p class="mood {{ mood_tone }}">{{ mood }}</p>
+      </td>
+    </tr>
+  </table>
+
+  <section>
+    <h2>Тема</h2>
+    <p>{{ topic }}</p>
+  </section>
+
+  <section>
+    <h2>Основной запрос</h2>
+    <p>{{ main_request }}</p>
+  </section>
+
+  <table class="grid">
+    <tr>
+      <td class="card" style="width: 50%;">
+        <p class="label">Желаемые сроки</p>
+        <p class="fact">{{ desired_timeline }}</p>
+      </td>
+      <td class="card">
+        <p class="label">Стоимость</p>
+        <p class="fact">{{ desired_cost }}</p>
+      </td>
+    </tr>
+  </table>
+
+  <section>
+    <h2>Что должно быть в продукте</h2>
+    <ul>
+      {% for item in product_requirement_items %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Следующие шаги</h2>
+    <ul>
+      {% for step in next_steps_items %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <footer>
+    Сформировано автоматически. Проверьте имена, суммы и сроки по исходной транскрибации перед отправкой клиенту.
+  </footer>
+</body>
+</html>
